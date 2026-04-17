@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "web-memory-graph",
-      "source": ".",
+      "source": "./",
       "description": "Build persistent memories of any website — clean markdown wikis with bidirectional navigation that Claude can traverse like a codebase."
     }
   ]
