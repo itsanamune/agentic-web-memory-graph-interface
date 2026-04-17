@@ -1,0 +1,14 @@
+{
+  "name": "archaeus-plugins",
+  "owner": {
+    "name": "Archaeus Labs",
+    "url": "https://archaeus.ai"
+  },
+  "plugins": [
+    {
+      "name": "web-memory-graph",
+      "source": ".",
+      "description": "Build persistent memories of any website — clean markdown wikis with bidirectional navigation that Claude can traverse like a codebase."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "web-memory-graph",
+  "version": "1.0.0",
+  "description": "Build persistent memories of any website — clean markdown wikis with bidirectional navigation that Claude can traverse like a codebase. Crawl multiple pages, strip the noise, wire up links, and drop the result into any project as portable context.",
+  "author": {
+    "name": "Timothy Biondollo",
+    "email": "tim@archaeus.ai"
+  },
+  "homepage": "https://github.com/itsanamune/agentic-web-memory-graph-interface",
+  "repository": "https://github.com/itsanamune/agentic-web-memory-graph-interface",
+  "license": "MIT",
+  "keywords": ["crawling", "knowledge-graph", "web", "llm", "firecrawl", "obsidian", "memory", "wiki"]
+}
