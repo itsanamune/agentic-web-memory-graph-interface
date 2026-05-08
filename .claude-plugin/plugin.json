@@ -1,7 +1,7 @@
 {
   "name": "web-memory-graph",
-  "version": "1.0.0",
-  "description": "Build persistent memories of any website — clean markdown wikis with bidirectional navigation that Claude can traverse like a codebase. Crawl multiple pages, strip the noise, wire up links, and drop the result into any project as portable context.",
+  "version": "1.1.0",
+  "description": "Build persistent memories of any website — clean markdown wikis with bidirectional navigation that Claude can traverse like a codebase — then turn those memories into packaged Claude Skills. Crawl multiple pages, strip the noise, wire up links, drop the result into any project as portable context, and use the bundled skill-creator-prime pipeline (intake → SKILL.md → evals → package) to ship skills grounded in the crawled source.",
   "author": {
     "name": "Timothy Biondollo",
     "email": "tim@archaeus.ai"
@@ -9,5 +9,32 @@
   "homepage": "https://github.com/itsanamune/agentic-web-memory-graph-interface",
   "repository": "https://github.com/itsanamune/agentic-web-memory-graph-interface",
   "license": "MIT",
-  "keywords": ["crawling", "knowledge-graph", "web", "llm", "firecrawl", "obsidian", "memory", "wiki"]
+  "keywords": ["crawling", "knowledge-graph", "web", "llm", "firecrawl", "obsidian", "memory", "wiki", "claude-skills", "skill-creator", "skill-authoring", "agent-tooling"],
+  "skills": [
+    {
+      "name": "firecrawl-setup",
+      "path": "skills/firecrawl-setup",
+      "description": "One-time setup of the Firecrawl scraping engine (self-hosted Docker or cloud API key)."
+    },
+    {
+      "name": "crawl",
+      "path": "skills/crawl",
+      "description": "Crawl a website into clean markdown pages with YAML frontmatter."
+    },
+    {
+      "name": "build-graph",
+      "path": "skills/build-graph",
+      "description": "Wire up bidirectional navigation links (links_to / links_from) between crawled pages."
+    },
+    {
+      "name": "generate-index",
+      "path": "skills/generate-index",
+      "description": "Generate llms.txt and index.md entry points for the memory graph."
+    },
+    {
+      "name": "skill-creator-prime",
+      "path": "skills/skill-creator-prime",
+      "description": "End-to-end Claude Skill authoring pipeline: guided intake → SKILL.md → evals → benchmark → packaged .skill. Composes with the memory-graph skills to ground new skills in crawled source material."
+    }
+  ]
 }

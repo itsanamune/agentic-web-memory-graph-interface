@@ -1,5 +1,5 @@
 {
-  "name": "archaeus-plugins",
+  "name": "itsanamune",
   "owner": {
     "name": "Archaeus Labs",
     "url": "https://archaeus.ai"
@@ -8,7 +8,7 @@
     {
       "name": "web-memory-graph",
       "source": "./",
-      "description": "Build persistent memories of any website — clean markdown wikis with bidirectional navigation that Claude can traverse like a codebase."
+      "description": "Build persistent memories of any website — clean markdown wikis with bidirectional navigation that Claude can traverse like a codebase — then use the bundled skill-creator-prime pipeline to turn those memories into packaged, evaluated Claude Skills."
     }
   ]
 }

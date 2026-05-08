@@ -1,23 +1,35 @@
 # Web Memory Graph
 
-A Claude Code plugin that turns any website into a **persistent, navigable memory** — a lightweight markdown wiki with bidirectional links that Claude can traverse like a local codebase.
+A Claude Code plugin with **two halves that compose into one workflow**:
+
+1. **Memory Graphs** — turn any website into a persistent, navigable markdown wiki Claude can traverse like a local codebase.
+2. **Skill Creator Prime** — turn that wiki (or any spec) into a packaged, evaluated Claude Skill, end-to-end.
+
+The combined pitch: **crawl a source of truth → ground a skill in it → ship.** No more skills hallucinating APIs from training data.
 
 ## The Problem
 
-When Claude reads web content today, it's lossy and disconnected:
+Two related gaps in how Claude works with external knowledge today:
 
-- **WebFetch** runs pages through a secondary LLM, losing ~21% of content and all navigation
-- **Web Search** returns shallow snippets with no depth
-- **JS-rendered pages** (SPAs, React sites) are completely unreadable by standard fetch
+- **Reading the web is lossy.** `WebFetch` runs pages through a secondary LLM and drops ~21% of content + all navigation. Web Search returns shallow snippets. JS-rendered pages are unreadable by standard fetch.
+- **Authoring skills is ad-hoc.** Most SKILL.md files are written from memory or vibes, with no structured intake, no evals, no benchmark loop, and no guarantee they reflect the actual library/site/spec they're supposed to wrap.
 
 ## The Solution
 
-Memory graphs give Claude **full content, zero loss, structured navigation** — in 90% fewer tokens than raw HTML. Each website becomes a clean markdown wiki with:
+**Memory graphs** give Claude full content, zero loss, structured navigation — in ~90% fewer tokens than raw HTML. Each site becomes a markdown wiki with:
 
 - **Bidirectional links** — every page knows what it links to and what links back
 - **YAML frontmatter** — structured metadata Claude can grep and filter
-- **Gated discovery** — read the index, find relevant pages, follow links (just like navigating a codebase)
+- **Gated discovery** — read the index, find relevant pages, follow links (like navigating a codebase)
 - **Persistent across sessions** — crawl once, use forever, in any project
+
+**Skill Creator Prime** then turns that graph into a real, shippable skill via a guided pipeline:
+
+- **Intake Q&A** — extracts use case, triggers, output format, architecture before a line is written
+- **Static vs. Living Skills decision** — figures out whether the skill should ship with bundled context or pull from a live source
+- **Self-QA delivery gates** baked into the SKILL.md itself, not bolted on after
+- **Eval + benchmark loop** — test cases, scoring, iteration until the skill actually performs
+- **Description optimization + packaging** as a `.skill` file ready to install
 
 ## What You Can Do
 
@@ -25,7 +37,9 @@ Memory graphs give Claude **full content, zero loss, structured navigation** —
 - **"Research this competitor"** — deep content analysis, not surface-level summaries
 - **"I can't read this site"** — JS-rendered pages that WebFetch can't handle
 - **"Build me a knowledge base"** — collect multiple site memories like a library
-- **"Drop this into my project"** — portable `.md` files, zero dependencies
+- **"Crawl the Stripe docs and turn them into a skill"** — the full combo flow
+- **"Help me build a Claude skill for X"** — skip the crawl, run skill-creator-prime standalone
+- **"Drop this into my project"** — portable `.md` files + `.skill` packages, zero dependencies
 
 ## Skills
 
@@ -35,6 +49,7 @@ Memory graphs give Claude **full content, zero loss, structured navigation** —
 | **Crawl** | `/crawl` | Crawl a website into clean markdown with metadata |
 | **Build Graph** | `/build-graph` | Wire up bidirectional navigation links between pages |
 | **Generate Index** | `/generate-index` | Create llms.txt + index.md entry points |
+| **Skill Creator Prime** | `/skill-creator-prime` | Author new Claude Skills end-to-end (intake → SKILL.md → evals → package), optionally grounded in a memory graph |
 
 ## Quick Start
 
@@ -44,6 +59,7 @@ Just describe what you need — Claude picks the right skills:
 "Crawl smallbiztrends.com and build a knowledge graph"
 "Save this documentation site so I can reference it later"
 "I need to understand everything on competitor.com"
+"Crawl the Firecrawl docs and turn them into a skill"
 ```
 
 Or run the pipeline manually:
@@ -52,7 +68,17 @@ Or run the pipeline manually:
 /crawl https://example.com    # Crawl the site
 /build-graph                  # Add navigation links
 /generate-index               # Create discovery indexes
+/skill-creator-prime          # Turn the graph (or any spec) into a packaged skill
 ```
+
+### Combo: web → memory graph → skill
+
+The two halves of this plugin are designed to compose:
+
+1. `/crawl` + `/build-graph` + `/generate-index` — turn a docs site or reference into a clean, traversible memory graph
+2. `/skill-creator-prime` — point it at that graph as source-of-truth so the resulting SKILL.md and reference files are grounded in the crawl, not training data
+
+This is the workflow for shipping skills that stay accurate to a specific external source (an SDK, a framework, an internal wiki) without hallucinating APIs.
 
 ## What You Get
 
