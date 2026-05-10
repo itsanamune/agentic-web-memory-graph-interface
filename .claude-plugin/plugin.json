@@ -9,32 +9,5 @@
   "homepage": "https://github.com/itsanamune/agentic-web-memory-graph-interface",
   "repository": "https://github.com/itsanamune/agentic-web-memory-graph-interface",
   "license": "MIT",
-  "keywords": ["crawling", "knowledge-graph", "web", "llm", "firecrawl", "obsidian", "memory", "wiki", "claude-skills", "skill-creator", "skill-authoring", "agent-tooling"],
-  "skills": [
-    {
-      "name": "firecrawl-setup",
-      "path": "skills/firecrawl-setup",
-      "description": "One-time setup of the Firecrawl scraping engine (self-hosted Docker or cloud API key)."
-    },
-    {
-      "name": "crawl",
-      "path": "skills/crawl",
-      "description": "Crawl a website into clean markdown pages with YAML frontmatter."
-    },
-    {
-      "name": "build-graph",
-      "path": "skills/build-graph",
-      "description": "Wire up bidirectional navigation links (links_to / links_from) between crawled pages."
-    },
-    {
-      "name": "generate-index",
-      "path": "skills/generate-index",
-      "description": "Generate llms.txt and index.md entry points for the memory graph."
-    },
-    {
-      "name": "skill-creator-prime",
-      "path": "skills/skill-creator-prime",
-      "description": "End-to-end Claude Skill authoring pipeline: guided intake → SKILL.md → evals → benchmark → packaged .skill. Composes with the memory-graph skills to ground new skills in crawled source material."
-    }
-  ]
+  "keywords": ["crawling", "knowledge-graph", "web", "llm", "firecrawl", "obsidian", "memory", "wiki", "claude-skills", "skill-creator", "skill-authoring", "agent-tooling"]
 }
